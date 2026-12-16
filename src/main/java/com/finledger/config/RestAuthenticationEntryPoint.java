@@ -30,7 +30,7 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
         response.setCharacterEncoding("UTF-8");
         objectMapper.writeValue(
                 response.getOutputStream(),
-                ApiError.of(401, "UNAUTHORIZED", "Authentication required", request.getRequestURI())
+                ApiError.of(401, "UNAUTHORIZED", "请先登录", request.getRequestURI())
         );
     }
 }

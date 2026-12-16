@@ -26,7 +26,7 @@ public class JwtService {
     ) {
         byte[] keyBytes = secret.getBytes(StandardCharsets.UTF_8);
         if (keyBytes.length < 32) {
-            throw new IllegalArgumentException("app.jwt.secret must be at least 32 bytes");
+            throw new IllegalArgumentException("JWT 密钥长度至少为 32 字节");
         }
         this.signingKey = Keys.hmacShaKeyFor(keyBytes);
         this.expiresInSeconds = expirationMinutes * 60L;

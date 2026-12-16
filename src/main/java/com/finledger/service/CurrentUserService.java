@@ -22,10 +22,10 @@ public class CurrentUserService {
         if (authentication == null
                 || !authentication.isAuthenticated()
                 || authentication instanceof AnonymousAuthenticationToken) {
-            throw new UnauthorizedException("Authentication required");
+            throw new UnauthorizedException("请先登录");
         }
         return userRepository.findByEmail(authentication.getName())
-                .orElseThrow(() -> new UnauthorizedException("Authentication required"));
+                .orElseThrow(() -> new UnauthorizedException("请先登录"));
     }
 
     public Long requireCurrentUserId() {

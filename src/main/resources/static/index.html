@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>FinLedger · 金融账本</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v1H6.5A2.5 2.5 0 0 0 4 11v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M4 9.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/><circle cx="16.5" cy="14" r="1"/></symbol>
+  <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M4 8h15"/><path d="m15 4 4 4-4 4"/><path d="M20 16H5"/><path d="m9 12-4 4 4 4"/></symbol>
+  <symbol id="i-deposit" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-withdraw" viewBox="0 0 24 24"><path d="M12 19V8"/><path d="m8 12 4-4 4 4"/><path d="M5 5h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4L20 15"/><path d="M20 20v-5h-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.8 7.8 7 10 4.2-2.2 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 4-6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.2-4 3.6-6 7-6s5.8 2 7 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></symbol>
+</svg>
+
+<div id="app">
+  <!-- 登录 / 注册 -->
+  <section id="authView" class="auth-shell">
+    <div class="auth-brand">
+      <div class="brand-mark"><span>F</span></div>
+      <p class="brand-kicker">金融账本 · 资金工作台</p>
+      <h1>每一笔资金，<br><em>都有迹可循。</em></h1>
+      <p class="brand-copy">账户、转账、流水、幂等与并发控制，集中在一个清晰的资金工作台。</p>
+
+      <div class="brand-features">
+        <div class="feature-item">
+          <span class="feature-icon"><svg><use href="#i-shield"></use></svg></span>
+          <div><strong>账务一致性</strong><small>事务、悲观锁与幂等令牌，保障每一笔资金变动。</small></div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon"><svg><use href="#i-chart"></use></svg></span>
+          <div><strong>清晰可见</strong><small>余额趋势、交易流水与账户状态，一屏掌握。</small></div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon"><svg><use href="#i-wallet"></use></svg></span>
+          <div><strong>为金融场景而生</strong><small>使用 BigDecimal 与 DECIMAL(19,4) 处理金额。</small></div>
+        </div>
+      </div>
+
+      <div class="brand-foot">Spring Boot 3 · MySQL · JWT · JUnit 5</div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-head">
+          <span class="eyebrow">欢迎使用</span>
+          <h2>进入你的资金工作台</h2>
+          <p>登录或注册一个演示账户，开始体验。</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login" role="tab">登录</button>
+          <button type="button" class="auth-tab" data-auth-tab="register" role="tab">注册</button>
+        </div>
+
+        <form id="loginForm" class="auth-form" autocomplete="on">
+          <label class="field">
+            <span>邮箱</span>
+            <input id="loginEmail" type="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="loginPassword" type="password" name="password" placeholder="请输入密码" autocomplete="current-password" required>
+          </label>
+          <button type="submit" class="primary-btn full" id="loginSubmit">
+            <span>进入工作台</span>
+            <svg><use href="#i-arrow"></use></svg>
+          </button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden" autocomplete="on">
+          <label class="field">
+            <span>姓名</span>
+            <input id="registerName" type="text" name="fullName" placeholder="请输入姓名" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span>邮箱</span>
+            <input id="registerEmail" type="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="registerPassword" type="password" name="password" placeholder="至少 8 位" autocomplete="new-password" minlength="8" required>
+          </label>
+          <label class="field">
+            <span>确认密码</span>
+            <input id="registerConfirm" type="password" name="confirmPassword" placeholder="再次输入密码" autocomplete="new-password" minlength="8" required>
+          </label>
+          <button type="submit" class="primary-btn full" id="registerSubmit">
+            <span>创建账户并进入</span>
+            <svg><use href="#i-arrow"></use></svg>
+          </button>
+        </form>
+
+        <p class="auth-note">演示环境，请勿填写真实银行卡信息。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主工作台 -->
+  <section id="dashboardView" class="dashboard hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small"><span>F</span></div>
+        <div><strong>FinLedger</strong><small>资金工作台</small></div>
+      </div>
+
+      <nav class="side-nav" aria-label="主导航">
+        <button type="button" class="side-link active" data-action="overview">
+          <svg><use href="#i-wallet"></use></svg><span>账户总览</span>
+        </button>
+        <button type="button" class="side-link" data-action="deposit">
+          <svg><use href="#i-deposit"></use></svg><span>存入资金</span>
+        </button>
+        <button type="button" class="side-link" data-action="withdraw">
+          <svg><use href="#i-withdraw"></use></svg><span>取出资金</span>
+        </button>
+        <button type="button" class="side-link" data-action="transfer">
+          <svg><use href="#i-transfer"></use></svg><span>转账汇款</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="pulse-dot"></span>
+        <div><strong>安全连接</strong><small>JWT 已启用</small></div>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="avatar" id="userInitial">温</div>
+        <div class="user-meta"><strong id="userName">--</strong><small id="userEmail">--</small></div>
+        <button type="button" class="icon-btn" id="logoutBtn" title="退出登录" aria-label="退出登录"><svg><use href="#i-logout"></use></svg></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">账户工作台</p>
+          <h2 id="greeting">你好</h2>
+          <p class="topbar-sub" id="todayLabel">--</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="service-status"><span class="pulse-dot"></span>服务运行中</span>
+          <button type="button" class="icon-text-btn" id="refreshBtn"><svg><use href="#i-refresh"></use></svg>刷新</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="账户摘要">
+        <article class="summary-card balance-summary">
+          <div class="summary-head"><span>当前账户余额</span><svg><use href="#i-wallet"></use></svg></div>
+          <strong id="summaryBalance">¥0.00</strong>
+          <div class="summary-foot"><span id="summaryAccountLabel">--</span><span id="summaryCurrency">--</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-head"><span>近 100 笔流入</span><span class="mini-mark up">+</span></div>
+          <strong id="summaryIn">¥0.00</strong>
+          <div class="summary-foot"><span>存入与转入</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-head"><span>近 100 笔流出</span><span class="mini-mark down">−</span></div>
+          <strong id="summaryOut">¥0.00</strong>
+          <div class="summary-foot"><span>取出与转出</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-head"><span>交易笔数</span><svg><use href="#i-chart"></use></svg></div>
+          <strong id="summaryCount">0</strong>
+          <div class="summary-foot"><span>当前账户近 100 笔</span></div>
+        </article>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div><p class="eyebrow">我的账户</p><h3>账户列表</h3></div>
+          <button type="button" class="secondary-btn" id="openAccountBtn"><svg><use href="#i-plus"></use></svg>开立新账户</button>
+        </div>
+        <div id="accountCards" class="account-grid"></div>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">资金轨迹</p><h3>余额趋势</h3></div>
+            <span class="panel-chip" id="chartAccountLabel">--</span>
+          </div>
+          <div class="chart-wrap" id="chartWrap">
+            <svg id="balanceChart" viewBox="0 0 640 230" preserveAspectRatio="none" role="img" aria-label="账户余额趋势"></svg>
+            <div id="chartEmpty" class="chart-empty hidden">暂无足够流水绘制趋势</div>
+          </div>
+          <div class="chart-meta"><span><i class="legend-dot"></i>账户余额</span><span id="chartRange">最近 30 笔</span></div>
+        </article>
+
+        <article class="panel quick-panel">
+          <div class="panel-heading"><div><p class="eyebrow">快捷操作</p><h3>资金操作</h3></div></div>
+          <div class="quick-list">
+            <button type="button" class="quick-item" data-action="deposit">
+              <span class="quick-icon deposit"><svg><use href="#i-deposit"></use></svg></span>
+              <span><strong>存入资金</strong><small>把资金存入当前账户</small></span>
+              <svg class="quick-arrow"><use href="#i-arrow"></use></svg>
+            </button>
+            <button type="button" class="quick-item" data-action="withdraw">
+              <span class="quick-icon withdraw"><svg><use href="#i-withdraw"></use></svg></span>
+              <span><strong>取出资金</strong><small>从当前账户转出资金</small></span>
+              <svg class="quick-arrow"><use href="#i-arrow"></use></svg>
+            </button>
+            <button type="button" class="quick-item" data-action="transfer">
+              <span class="quick-icon transfer"><svg><use href="#i-transfer"></use></svg></span>
+              <span><strong>转账汇款</strong><small>向其他账户发起转账</small></span>
+              <svg class="quick-arrow"><use href="#i-arrow"></use></svg>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel">
+        <div class="panel-heading transactions-heading">
+          <div><p class="eyebrow">账务明细</p><h3>交易流水</h3></div>
+          <div class="table-tools">
+            <select id="typeFilter" aria-label="交易类型筛选">
+              <option value="ALL">全部类型</option>
+              <option value="DEPOSIT">存入</option>
+              <option value="WITHDRAW">取出</option>
+              <option value="TRANSFER">转账</option>
+            </select>
+            <button type="button" class="icon-text-btn" id="refreshTxBtn"><svg><use href="#i-refresh"></use></svg>刷新</button>
+          </div>
+        </div>
+
+        <div id="txEmpty" class="empty-state hidden">
+          <span class="empty-icon"><svg><use href="#i-chart"></use></svg></span>
+          <strong>还没有交易记录</strong>
+          <p>完成第一笔存入或转账后，流水会出现在这里。</p>
+        </div>
+
+        <div class="table-wrap" id="txTableWrap">
+          <table class="tx-table">
+            <thead>
+            <tr><th>交易时间</th><th>类型</th><th>金额</th><th>关联账户</th><th>备注</th><th>交易号</th></tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <span id="paginationInfo">共 0 笔</span>
+          <div class="pagination-buttons">
+            <button type="button" class="ghost-btn" id="prevPageBtn">上一页</button>
+            <span id="pageIndicator">1 / 1</span>
+            <button type="button" class="ghost-btn" id="nextPageBtn">下一页</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>FinLedger · 银行核心账务与转账服务</span>
+        <span>金额单位：账户币种</span>
+      </footer>
+    </main>
+  </section>
+
+  <!-- 弹窗 -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">账户管理</p><h3 id="accountModalTitle">开立新账户</h3></div><button type="button" class="icon-btn" data-close-modal aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <form id="createAccountForm" class="modal-form">
+        <label class="field"><span>账户币种</span><select id="newAccountCurrency"><option value="CNY">人民币 CNY</option><option value="USD">美元 USD</option><option value="HKD">港币 HKD</option></select></label>
+        <p class="form-hint">新账户初始余额为 0，开户后可进行存入、取出和转账。</p>
+        <div class="modal-actions"><button type="button" class="ghost-btn" data-close-modal>取消</button><button type="submit" class="primary-btn" id="createAccountSubmit">确认开户</button></div>
+      </form>
+    </div>
+
+    <div class="modal" id="depositModal" role="dialog" aria-modal="true" aria-labelledby="depositModalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">资金存入</p><h3 id="depositModalTitle">存入资金</h3></div><button type="button" class="icon-btn" data-close-modal aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <form id="depositForm" class="modal-form">
+        <p class="modal-account" id="depositAccountLabel">--</p>
+        <label class="field"><span>金额</span><div class="amount-input"><span id="depositCurrency">¥</span><input id="depositAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></label>
+        <div class="quick-amounts" data-target="depositAmount"><button type="button">100</button><button type="button">500</button><button type="button">1000</button><button type="button">5000</button></div>
+        <label class="field"><span>备注（可选）</span><input id="depositDescription" type="text" maxlength="255" placeholder="例如：工资、备用金"></label>
+        <div class="modal-actions"><button type="button" class="ghost-btn" data-close-modal>取消</button><button type="submit" class="primary-btn" id="depositSubmit">确认存入</button></div>
+      </form>
+    </div>
+
+    <div class="modal" id="withdrawModal" role="dialog" aria-modal="true" aria-labelledby="withdrawModalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">资金取出</p><h3 id="withdrawModalTitle">取出资金</h3></div><button type="button" class="icon-btn" data-close-modal aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <form id="withdrawForm" class="modal-form">
+        <p class="modal-account" id="withdrawAccountLabel">--</p>
+        <label class="field"><span>金额</span><div class="amount-input"><span id="withdrawCurrency">¥</span><input id="withdrawAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></label>
+        <div class="quick-amounts" data-target="withdrawAmount"><button type="button">100</button><button type="button">500</button><button type="button">1000</button></div>
+        <label class="field"><span>备注（可选）</span><input id="withdrawDescription" type="text" maxlength="255" placeholder="例如：日常支出"></label>
+        <div class="modal-actions"><button type="button" class="ghost-btn" data-close-modal>取消</button><button type="submit" class="primary-btn" id="withdrawSubmit">确认取出</button></div>
+      </form>
+    </div>
+
+    <div class="modal transfer-modal" id="transferModal" role="dialog" aria-modal="true" aria-labelledby="transferModalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">转账汇款</p><h3 id="transferModalTitle">发起转账</h3></div><button type="button" class="icon-btn" data-close-modal aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+
+      <form id="transferForm" class="modal-form">
+        <label class="field"><span>转出账户</span><input id="transferFrom" type="text" readonly></label>
+        <label class="field"><span>转入账户号</span><input id="transferTo" type="text" placeholder="例如：FL00000000000000" autocomplete="off" required></label>
+        <label class="field"><span>金额</span><div class="amount-input"><span id="transferCurrency">¥</span><input id="transferAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></label>
+        <div class="quick-amounts" data-target="transferAmount"><button type="button">100</button><button type="button">500</button><button type="button">1000</button></div>
+        <label class="field"><span>备注（可选）</span><input id="transferDescription" type="text" maxlength="255" placeholder="例如：房租、还款"></label>
+        <div class="modal-actions"><button type="button" class="ghost-btn" data-close-modal>取消</button><button type="submit" class="primary-btn" id="transferNextBtn">下一步：核对信息</button></div>
+      </form>
+
+      <div id="transferReview" class="review-panel hidden">
+        <div class="review-amount"><span>转账金额</span><strong id="reviewAmount">¥0.00</strong></div>
+        <dl class="review-list">
+          <div><dt>转出账户</dt><dd id="reviewFrom">--</dd></div>
+          <div><dt>转入账户</dt><dd id="reviewTo">--</dd></div>
+          <div><dt>转账备注</dt><dd id="reviewDescription">--</dd></div>
+          <div><dt>手续费</dt><dd>¥0.00</dd></div>
+        </dl>
+        <p class="review-tip"><svg><use href="#i-shield"></use></svg>本次请求将使用幂等令牌，重复提交不会重复扣款。</p>
+        <div class="modal-actions"><button type="button" class="ghost-btn" id="reviewBackBtn">返回修改</button><button type="button" class="primary-btn" id="reviewConfirmBtn">确认转账</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span class="toast-icon"><svg><use href="#i-check"></use></svg></span>
+    <span id="toastMessage">操作成功</span>
+  </div>
+</div>
+</body>
+</html>

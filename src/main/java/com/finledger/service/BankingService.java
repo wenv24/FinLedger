@@ -104,10 +104,10 @@ public class BankingService {
             LocalDateTime to
     ) {
         if (page < 0) {
-            throw new BadRequestException("page must be greater than or equal to 0");
+            throw new BadRequestException("页码不能小于 0");
         }
         if (size < 1 || size > 100) {
-            throw new BadRequestException("size must be between 1 and 100");
+            throw new BadRequestException("每页数量需在 1-100 之间");
         }
 
         Account account = accountService.requireOwnedAccount(userId, accountNumber);
@@ -157,7 +157,7 @@ public class BankingService {
         try {
             Transaction transaction = transactionTemplate.execute(status -> action.get());
             if (transaction == null) {
-                throw new IllegalStateException("Transaction was not created");
+                throw new IllegalStateException("交易创建失败");
             }
             return new TransactionResult(transaction, false);
         } catch (DataIntegrityViolationException ex) {
@@ -213,7 +213,7 @@ public class BankingService {
         requireActive(account);
         BigDecimal amount = normalizeAmount(request.amount());
         if (account.getBalance().compareTo(amount) < 0) {
-            throw new InsufficientFundsException("Insufficient balance");
+            throw new InsufficientFundsException("余额不足");
         }
 
         account.setBalance(account.getBalance().subtract(amount));
@@ -248,7 +248,7 @@ public class BankingService {
         String fromNumber = request.fromAccountNumber();
         String toNumber = request.toAccountNumber();
         if (fromNumber.equals(toNumber)) {
-            throw new BadRequestException("fromAccountNumber and toAccountNumber must be different");
+            throw new BadRequestException("转出账户和转入账户不能相同");
         }
 
         Account from;
@@ -265,12 +265,12 @@ public class BankingService {
         requireActive(from);
         requireActive(to);
         if (!from.getCurrency().equals(to.getCurrency())) {
-            throw new BadRequestException("Accounts must use the same currency");
+            throw new BadRequestException("转出和转入账户币种不一致");
         }
 
         BigDecimal amount = normalizeAmount(request.amount());
         if (from.getBalance().compareTo(amount) < 0) {
-            throw new InsufficientFundsException("Insufficient balance");
+            throw new InsufficientFundsException("余额不足");
         }
 
         from.setBalance(from.getBalance().subtract(amount));
@@ -308,18 +308,18 @@ public class BankingService {
 
     private Account lockAccount(String accountNumber) {
         return accountRepository.findByAccountNumberForUpdate(accountNumber)
-                .orElseThrow(() -> new NotFoundException("Account not found: " + accountNumber));
+                .orElseThrow(() -> new NotFoundException("账户不存在：" + accountNumber));
     }
 
     private void requireOwnership(Long userId, Account account) {
         if (!account.getUserId().equals(userId)) {
-            throw new ForbiddenException("You do not have access to this account");
+            throw new ForbiddenException("无权访问该账户");
         }
     }
 
     private void requireActive(Account account) {
         if (account.getStatus() != AccountStatus.ACTIVE) {
-            throw new BadRequestException("Account is not active");
+            throw new BadRequestException("账户未激活");
         }
     }
 
@@ -336,18 +336,18 @@ public class BankingService {
 
     private String requireIdempotencyKey(String idempotencyKey) {
         if (idempotencyKey == null || idempotencyKey.isBlank()) {
-            throw new BadRequestException("Idempotency-Key header is required");
+            throw new BadRequestException("请求头 Idempotency-Key 不能为空");
         }
         String key = idempotencyKey.trim();
         if (key.length() > 80) {
-            throw new BadRequestException("Idempotency-Key must be at most 80 characters");
+            throw new BadRequestException("Idempotency-Key 长度不能超过 80 个字符");
         }
         return key;
     }
 
     private Transaction requireOwnedTransaction(Transaction transaction, Long userId) {
         if (!transaction.getInitiatedByUserId().equals(userId)) {
-            throw new ConflictException("Idempotency-Key has already been used");
+            throw new ConflictException("该 Idempotency-Key 已被使用");
         }
         return transaction;
     }

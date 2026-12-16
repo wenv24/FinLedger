@@ -15,6 +15,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.stream.Collectors;
 
@@ -48,7 +49,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(ApiError.of(
                 400,
                 "VALIDATION_ERROR",
-                message.isBlank() ? "Validation failed" : message,
+                message.isBlank() ? "请求参数校验失败" : message,
                 request.getRequestURI()
         ));
     }
@@ -74,7 +75,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(ApiError.of(
                 400,
                 "INVALID_REQUEST_BODY",
-                "Request body is missing or malformed",
+                "请求体缺失或格式错误",
                 request.getRequestURI()
         ));
     }
@@ -87,7 +88,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(ApiError.of(
                 400,
                 "MISSING_HEADER",
-                "Missing required header: " + exception.getHeaderName(),
+                "缺少请求头：" + exception.getHeaderName(),
                 request.getRequestURI()
         ));
     }
@@ -100,7 +101,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ApiError.of(
                 401,
                 "UNAUTHORIZED",
-                "Invalid email or password",
+                "邮箱或密码错误",
                 request.getRequestURI()
         ));
     }
@@ -113,7 +114,20 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiError.of(
                 409,
                 "CONFLICT",
-                "The request conflicts with existing data",
+                "请求与现有数据冲突",
+                request.getRequestURI()
+        ));
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ApiError> handleNoResourceFound(
+            NoResourceFoundException exception,
+            HttpServletRequest request
+    ) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiError.of(
+                404,
+                "NOT_FOUND",
+                "资源不存在",
                 request.getRequestURI()
         ));
     }
@@ -127,7 +141,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ApiError.of(
                 500,
                 "INTERNAL_ERROR",
-                "Unexpected server error",
+                "服务器内部错误",
                 request.getRequestURI()
         ));
     }

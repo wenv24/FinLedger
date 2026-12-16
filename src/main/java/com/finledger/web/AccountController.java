@@ -31,7 +31,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/accounts")
-@Tag(name = "Accounts")
+@Tag(name = "账户")
 @SecurityRequirement(name = "bearerAuth")
 public class AccountController {
 
@@ -50,14 +50,14 @@ public class AccountController {
     }
 
     @GetMapping
-    @Operation(summary = "List the current user's accounts")
+    @Operation(summary = "查询当前用户的账户列表")
     public ResponseEntity<List<AccountResponse>> listAccounts() {
         Long userId = currentUserService.requireCurrentUserId();
         return ResponseEntity.ok(accountService.listAccounts(userId));
     }
 
     @PostMapping
-    @Operation(summary = "Open a new account")
+    @Operation(summary = "开立新账户")
     public ResponseEntity<AccountResponse> createAccount(
             @Valid @RequestBody CreateAccountRequest request
     ) {
@@ -67,14 +67,14 @@ public class AccountController {
     }
 
     @GetMapping("/{accountNumber}")
-    @Operation(summary = "Get account balance and status")
+    @Operation(summary = "查询账户余额与状态")
     public ResponseEntity<AccountResponse> getAccount(@PathVariable String accountNumber) {
         Long userId = currentUserService.requireCurrentUserId();
         return ResponseEntity.ok(accountService.getAccount(userId, accountNumber));
     }
 
     @PostMapping("/{accountNumber}/deposit")
-    @Operation(summary = "Deposit funds into an account")
+    @Operation(summary = "存入资金")
     public ResponseEntity<TransactionResponse> deposit(
             @PathVariable String accountNumber,
             @Valid @RequestBody AmountRequest request,
@@ -86,7 +86,7 @@ public class AccountController {
     }
 
     @PostMapping("/{accountNumber}/withdraw")
-    @Operation(summary = "Withdraw funds from an account")
+    @Operation(summary = "取出资金")
     public ResponseEntity<TransactionResponse> withdraw(
             @PathVariable String accountNumber,
             @Valid @RequestBody AmountRequest request,
@@ -98,7 +98,7 @@ public class AccountController {
     }
 
     @GetMapping("/{accountNumber}/transactions")
-    @Operation(summary = "List transaction history with optional filters")
+    @Operation(summary = "分页查询交易流水")
     public ResponseEntity<PageResponse<TransactionResponse>> transactions(
             @PathVariable String accountNumber,
             @RequestParam(defaultValue = "0") int page,

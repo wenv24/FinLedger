@@ -1,11 +1,20 @@
 # FinLedger
 
-**FinLedger** 是一个基于 Spring Boot 3 + MySQL 的银行核心账务与转账服务，覆盖账户、存取款、转账、交易流水、并发控制、幂等处理和接口测试。
+**FinLedger** 是一个基于 Spring Boot 3 + MySQL 的银行核心账务与转账服务，覆盖账户、存取款、转账、交易流水、并发控制、幂等处理和接口测试，并提供一个全中文的 Web 资金工作台。
 
 项目定位为可运行、可测试、可部署的后端工程样板，而不是生产银行系统。
 
+## 界面
+
+主界面采用中文，包含登录/注册、账户总览、余额趋势、快捷存取款、转账核对、流水筛选和分页。
+
+![登录页](docs/screenshots/login.png)
+
+![账户工作台](docs/screenshots/dashboard.png)
+
 ## 功能
 
+- 中文响应式 Web 工作台：登录/注册、账户总览、余额趋势、存取款、转账核对、流水筛选与分页
 - 用户注册、登录、JWT 鉴权、BCrypt 密码加密
 - 账户开户、账户列表、余额与状态查询
 - 存款、取款、转账
@@ -25,6 +34,7 @@
 | --- | --- |
 | 语言 | Java 17 |
 | 后端 | Spring Boot 3.3.1、Spring Security、Spring Data JPA |
+| 前端 | 原生 HTML、CSS、JavaScript（无外部前端依赖） |
 | 数据库 | MySQL 8.0、H2（dev/test） |
 | 数据库迁移 | Flyway |
 | 鉴权 | JWT（JJWT 0.12.6）、BCrypt |
@@ -42,8 +52,8 @@ docker compose up --build
 
 启动后：
 
-- API: <http://localhost:8080>
-- Swagger UI: <http://localhost:8080/swagger-ui.html>
+- 中文工作台: <http://localhost:8080>
+- Swagger UI（开发接口文档）: <http://localhost:8080/swagger-ui.html>
 - 健康检查: <http://localhost:8080/actuator/health>
 
 默认使用 `mysql` profile，Flyway 会在 MySQL 中创建表结构。
@@ -262,7 +272,14 @@ FinLedger
 │   ├── application-dev.yml
 │   ├── application-mysql.yml
 │   ├── application-test.yml
-│   └── db/migration/V1__init.sql
+│   ├── db/migration/V1__init.sql
+│   └── static
+│       ├── index.html
+│       ├── favicon.svg
+│       ├── css/styles.css
+│       └── js/app.js
+├── docs/screenshots
+├── postman/FinLedger.postman_collection.json
 ├── src/test/java/com/finledger
 ├── Dockerfile
 ├── docker-compose.yml
@@ -278,7 +295,7 @@ FinLedger
 
 ## 已知范围
 
-这是一个面向学习和面试展示的银行核心服务，不包含真实支付通道、KYC、利息计算、手续费、跨币种兑换、分布式事务、消息队列和前端页面。
+这是一个面向学习和面试展示的银行核心服务，不包含真实支付通道、KYC、利息计算、手续费、跨币种兑换、分布式事务和消息队列。前端为原生 HTML/CSS/JavaScript 实现的单页演示工作台。
 
 ## 参考
 
@@ -286,7 +303,7 @@ FinLedger
 
 - [abhi9720/BankingPortal-API](https://github.com/abhi9720/BankingPortal-API)
 
-FinLedger 使用独立的代码实现，重点补充了幂等令牌、悲观锁、账务流水和测试。
+FinLedger 使用独立的代码实现，重点补充了幂等令牌、悲观锁、账务流水和测试；中文工作台为独立设计与实现，未复用参考项目的界面。
 
 ## License
 

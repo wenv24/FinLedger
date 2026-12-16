@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/transfers")
-@Tag(name = "Transfers")
+@Tag(name = "转账")
 @SecurityRequirement(name = "bearerAuth")
 public class TransferController {
 
@@ -32,7 +32,7 @@ public class TransferController {
     }
 
     @PostMapping
-    @Operation(summary = "Transfer funds between two accounts")
+    @Operation(summary = "账户间转账")
     public ResponseEntity<TransactionResponse> transfer(
             @Valid @RequestBody TransferRequest request,
             @RequestHeader("Idempotency-Key") String idempotencyKey

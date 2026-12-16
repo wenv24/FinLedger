@@ -42,7 +42,7 @@ public class AuthService {
     public AuthResponse register(RegisterRequest request) {
         String email = normalizeEmail(request.email());
         if (userRepository.existsByEmail(email)) {
-            throw new ConflictException("Email is already registered");
+            throw new ConflictException("该邮箱已注册");
         }
         User user = new User(
                 email,
@@ -61,10 +61,10 @@ public class AuthService {
                     new UsernamePasswordAuthenticationToken(email, request.password())
             );
         } catch (AuthenticationException ex) {
-            throw new UnauthorizedException("Invalid email or password");
+            throw new UnauthorizedException("邮箱或密码错误");
         }
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new UnauthorizedException("Invalid email or password"));
+                .orElseThrow(() -> new UnauthorizedException("邮箱或密码错误"));
         return issueToken(user);
     }
 

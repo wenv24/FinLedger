@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/auth")
-@Tag(name = "Authentication")
+@Tag(name = "认证")
 public class AuthController {
 
     private final AuthService authService;
@@ -26,13 +26,13 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    @Operation(summary = "Register a customer account")
+    @Operation(summary = "注册账号")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(request));
     }
 
     @PostMapping("/login")
-    @Operation(summary = "Login and obtain a bearer token")
+    @Operation(summary = "登录并获取 Token")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(authService.login(request));
     }

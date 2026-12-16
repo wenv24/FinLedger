@@ -30,7 +30,7 @@ public class RestAccessDeniedHandler implements AccessDeniedHandler {
         response.setCharacterEncoding("UTF-8");
         objectMapper.writeValue(
                 response.getOutputStream(),
-                ApiError.of(403, "FORBIDDEN", "Access denied", request.getRequestURI())
+                ApiError.of(403, "FORBIDDEN", "无权访问", request.getRequestURI())
         );
     }
 }

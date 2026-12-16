@@ -45,9 +45,9 @@ public class AccountService {
 
     public Account requireOwnedAccount(Long userId, String accountNumber) {
         Account account = accountRepository.findByAccountNumber(accountNumber)
-                .orElseThrow(() -> new NotFoundException("Account not found: " + accountNumber));
+                .orElseThrow(() -> new NotFoundException("账户不存在：" + accountNumber));
         if (!account.getUserId().equals(userId)) {
-            throw new ForbiddenException("You do not have access to this account");
+            throw new ForbiddenException("无权访问该账户");
         }
         return account;
     }
@@ -72,6 +72,6 @@ public class AccountService {
                 return number;
             }
         }
-        throw new IllegalStateException("Unable to allocate a unique account number");
+        throw new IllegalStateException("无法生成唯一账户号");
     }
 }

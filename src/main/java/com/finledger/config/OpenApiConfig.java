@@ -15,9 +15,9 @@ public class OpenApiConfig {
     public OpenAPI finLedgerOpenApi() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("FinLedger API")
+                        .title("FinLedger 金融账本 API")
                         .version("1.0.0")
-                        .description("Bank account, ledger and transfer service"))
+                        .description("银行核心账务与转账服务接口文档"))
                 .components(new Components()
                         .addSecuritySchemes("bearerAuth", new SecurityScheme()
                                 .type(SecurityScheme.Type.HTTP)
