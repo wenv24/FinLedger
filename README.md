@@ -89,7 +89,7 @@ CREATE DATABASE finledger CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 Authorization: Bearer <token>
 ```
 
-存取值、转账接口还必须携带：
+存款、取款、转账接口还必须携带：
 
 ```http
 Idempotency-Key: <unique-key>
