@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:finledger_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;LOCK_TIMEOUT=15000
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    secret: test-secret-key-for-finledger-integration-tests-2026-0001
+    expiration-minutes: 60

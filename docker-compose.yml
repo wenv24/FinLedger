@@ -1,0 +1,34 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: finledger
+      MYSQL_USER: finledger
+      MYSQL_PASSWORD: finledger
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - finledger_mysql_data:/var/lib/mysql
+
+  app:
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/finledger?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: finledger
+      SPRING_DATASOURCE_PASSWORD: finledger
+      JWT_SECRET: ${JWT_SECRET:-finledger-docker-demo-secret-change-me-2026-0001}
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  finledger_mysql_data:
