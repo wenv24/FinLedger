@@ -18,7 +18,9 @@ class MySqlTestcontainersTest {
     static final MySQLContainer<?> MYSQL = new MySQLContainer<>("mysql:8.0")
             .withDatabaseName("finledger")
             .withUsername("finledger")
-            .withPassword("finledger");
+            .withPassword("finledger")
+            .withUrlParam("allowPublicKeyRetrieval", "true")
+            .withUrlParam("useSSL", "false");
 
     @DynamicPropertySource
     static void registerDatasource(DynamicPropertyRegistry registry) {
