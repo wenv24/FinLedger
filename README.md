@@ -41,7 +41,7 @@
 | 数据库迁移 | Flyway |
 | 鉴权 | JWT（JJWT 0.12.6）、BCrypt |
 | 测试 | JUnit 5、MockMvc、Testcontainers |
-| 构建/部署 | Maven、Docker、Docker Compose、Render、Neon |
+| 构建/部署 | Maven、Docker、Docker Compose、魔搭创空间、Render、Neon |
 
 ## 演示登录
 
@@ -54,7 +54,17 @@
 
 ## 免费上线
 
-项目已经准备好 **Render 免费 Web Service + Neon 免费 PostgreSQL** 的部署配置：
+### 方案一：魔搭创空间（国内访问，推荐）
+
+不需要 Neon，不需要外部数据库：
+
+- 使用魔搭 Docker 创空间的免费 CPU 环境
+- 数据库使用 H2 文件模式，写入 `/mnt/workspace`
+- 应用监听平台要求的 7860 端口
+- 需要绑定阿里云账号并完成实名认证
+- 完整步骤见 [MODELSCOPE.md](MODELSCOPE.md)
+
+### 方案二：Render + Neon
 
 - 仓库根目录包含 `render.yaml`
 - 已提供 `postgres` profile 与 PostgreSQL 建表迁移
@@ -291,6 +301,7 @@ FinLedger
 │   ├── application-dev.yml
 │   ├── application-mysql.yml
 │   ├── application-postgres.yml
+│   ├── application-modelscope.yml
 │   ├── application-test.yml
 │   ├── db/migration/V1__init.sql
 │   ├── db/migration/postgres/V1__init.sql
@@ -304,8 +315,10 @@ FinLedger
 ├── src/test/java/com/finledger
 ├── Dockerfile
 ├── docker-compose.yml
+├── docker.yaml
 ├── render.yaml
 ├── DEPLOY.md
+├── MODELSCOPE.md
 └── pom.xml
 ```
 

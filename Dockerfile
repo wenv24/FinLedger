@@ -13,5 +13,5 @@ ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=65 -XX:+UseSerialGC"
 WORKDIR /app
 COPY --from=build /workspace/target/finledger-1.0.0.jar app.jar
 
-EXPOSE 8080
+EXPOSE 8080 7860
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
