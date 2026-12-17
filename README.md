@@ -167,11 +167,11 @@ curl "http://localhost:8080/api/accounts/$ACCOUNT/transactions?page=0&size=20" \
 
 导入 [postman/FinLedger.postman_collection.json](postman/FinLedger.postman_collection.json)，按以下顺序运行：
 
-1. Register 或 Login（自动保存 token）
-2. Create Account A / Create Account B（自动保存账户号）
-3. Deposit
-4. Transfer
-5. History
+1. 注册 或 登录（自动保存登录令牌）
+2. 开立账户 A / 开立账户 B（自动保存账户号）
+3. 存款
+4. 转账
+5. 交易流水
 
 ## 核心设计
 
