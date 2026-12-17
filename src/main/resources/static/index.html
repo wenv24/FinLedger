@@ -70,12 +70,12 @@
 
         <form id="loginForm" class="auth-form" autocomplete="on">
           <label class="field">
-            <span>邮箱</span>
-            <input id="loginEmail" type="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+            <span>账号</span>
+            <input id="loginEmail" type="text" name="account" placeholder="任意账号都可以" autocomplete="username" required>
           </label>
           <label class="field">
             <span>密码</span>
-            <input id="loginPassword" type="password" name="password" placeholder="请输入密码" autocomplete="current-password" required>
+            <input id="loginPassword" type="password" name="password" placeholder="任意密码都可以" autocomplete="current-password" required>
           </label>
           <button type="submit" class="primary-btn full" id="loginSubmit">
             <span>进入工作台</span>
@@ -106,7 +106,7 @@
           </button>
         </form>
 
-        <p class="auth-note">演示环境，请勿填写真实银行卡信息。</p>
+        <p class="auth-note">演示模式：任意账号 + 任意密码可登录，首次输入自动创建账号。</p>
       </div>
     </div>
   </section>

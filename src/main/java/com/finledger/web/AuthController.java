@@ -32,7 +32,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    @Operation(summary = "登录并获取 Token")
+    @Operation(summary = "登录并获取 Token（演示模式支持任意账号密码）")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(authService.login(request));
     }

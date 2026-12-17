@@ -11,6 +11,8 @@ spring:
     enabled: false
 
 app:
+  demo-login:
+    enabled: false
   jwt:
     secret: test-secret-key-for-finledger-integration-tests-2026-0001
     expiration-minutes: 60

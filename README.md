@@ -15,6 +15,7 @@
 ## 功能
 
 - 中文响应式 Web 工作台：登录/注册、账户总览、余额趋势、存取款、转账核对、流水筛选与分页
+- 演示模式登录：任意账号 + 任意密码可进入，首次输入自动创建演示用户
 - 用户注册、登录、JWT 鉴权、BCrypt 密码加密
 - 账户开户、账户列表、余额与状态查询
 - 存款、取款、转账
@@ -41,6 +42,15 @@
 | 接口文档 | Springdoc OpenAPI 2.6.0、Swagger UI |
 | 测试 | JUnit 5、MockMvc、Testcontainers |
 | 构建/部署 | Maven、Docker、Docker Compose |
+
+## 演示登录
+
+项目默认开启演示登录（`DEMO_LOGIN_ENABLED=true`）：
+
+- 在登录页输入**任意非空账号 + 任意密码**即可进入
+- 如果账号不存在，系统会自动创建一个演示用户
+- 该模式会绕过密码校验，仅用于本地展示和面试演示
+- 正式环境请设置 `DEMO_LOGIN_ENABLED=false`，恢复真实的密码校验
 
 ## 快速开始
 
@@ -289,6 +299,7 @@ FinLedger
 ## 安全说明
 
 - Demo 默认 JWT secret 仅供本地使用，部署前必须设置随机 `JWT_SECRET`
+- 演示登录默认开启，任意密码可登录已有账号；生产环境必须设置 `DEMO_LOGIN_ENABLED=false`
 - 密码使用 BCrypt 存储
 - 接口按登录用户校验账户归属
 - 生产环境建议增加 refresh token、登录限流、审计日志、HTTPS、密钥管理、数据库备份和监控

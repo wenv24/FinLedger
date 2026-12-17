@@ -23,6 +23,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/finledger?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
       SPRING_DATASOURCE_USERNAME: finledger
       SPRING_DATASOURCE_PASSWORD: finledger
+      DEMO_LOGIN_ENABLED: ${DEMO_LOGIN_ENABLED:-true}
       JWT_SECRET: ${JWT_SECRET:-finledger-docker-demo-secret-change-me-2026-0001}
     ports:
       - "8080:8080"
