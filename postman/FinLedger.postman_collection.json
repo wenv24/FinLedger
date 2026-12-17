@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "FinLedger API",
-    "description": "Bank account, ledger and transfer service",
+    "name": "FinLedger 接口集合",
+    "description": "银行核心账务与转账服务",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -24,10 +24,10 @@
   ],
   "item": [
     {
-      "name": "Auth",
+      "name": "认证",
       "item": [
         {
-          "name": "Register",
+          "name": "注册",
           "request": {
             "method": "POST",
             "header": [
@@ -42,8 +42,14 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/register",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "auth", "register"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
             }
           },
           "event": [
@@ -52,7 +58,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('状态码为 201', () => pm.response.to.have.status(201));",
                   "pm.collectionVariables.set('token', pm.response.json().token);"
                 ]
               }
@@ -60,7 +66,7 @@
           ]
         },
         {
-          "name": "Login",
+          "name": "登录",
           "request": {
             "method": "POST",
             "header": [
@@ -75,8 +81,14 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "auth", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
             }
           },
           "event": [
@@ -85,7 +97,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('状态码为 200', () => pm.response.to.have.status(200));",
                   "pm.collectionVariables.set('token', pm.response.json().token);"
                 ]
               }
@@ -95,10 +107,10 @@
       ]
     },
     {
-      "name": "Accounts",
+      "name": "账户",
       "item": [
         {
-          "name": "Create Account A",
+          "name": "开立账户 A",
           "request": {
             "method": "POST",
             "header": [
@@ -117,8 +129,13 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/accounts",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "accounts"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
             }
           },
           "event": [
@@ -127,7 +144,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('状态码为 201', () => pm.response.to.have.status(201));",
                   "pm.collectionVariables.set('accountNumber', pm.response.json().accountNumber);"
                 ]
               }
@@ -135,7 +152,7 @@
           ]
         },
         {
-          "name": "Create Account B",
+          "name": "开立账户 B",
           "request": {
             "method": "POST",
             "header": [
@@ -154,8 +171,13 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/accounts",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "accounts"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
             }
           },
           "event": [
@@ -164,7 +186,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('状态码为 201', () => pm.response.to.have.status(201));",
                   "pm.collectionVariables.set('toAccountNumber', pm.response.json().accountNumber);"
                 ]
               }
@@ -172,7 +194,7 @@
           ]
         },
         {
-          "name": "Get Account",
+          "name": "查询账户",
           "request": {
             "method": "GET",
             "header": [
@@ -183,18 +205,24 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/api/accounts/{{accountNumber}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "accounts", "{{accountNumber}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{accountNumber}}"
+              ]
             }
           }
         }
       ]
     },
     {
-      "name": "Transactions",
+      "name": "交易",
       "item": [
         {
-          "name": "Deposit",
+          "name": "存款",
           "request": {
             "method": "POST",
             "header": [
@@ -213,17 +241,24 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"amount\": 1000.00,\n  \"description\": \"Initial deposit\"\n}"
+              "raw": "{\n  \"amount\": 1000.00,\n  \"description\": \"初始资金\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/accounts/{{accountNumber}}/deposit",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "accounts", "{{accountNumber}}", "deposit"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{accountNumber}}",
+                "deposit"
+              ]
             }
           }
         },
         {
-          "name": "Transfer",
+          "name": "转账",
           "request": {
             "method": "POST",
             "header": [
@@ -242,17 +277,22 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"fromAccountNumber\": \"{{accountNumber}}\",\n  \"toAccountNumber\": \"{{toAccountNumber}}\",\n  \"amount\": 300.00,\n  \"description\": \"Rent share\"\n}"
+              "raw": "{\n  \"fromAccountNumber\": \"{{accountNumber}}\",\n  \"toAccountNumber\": \"{{toAccountNumber}}\",\n  \"amount\": 300.00,\n  \"description\": \"房租分摊\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/transfers",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "transfers"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transfers"
+              ]
             }
           }
         },
         {
-          "name": "History",
+          "name": "交易流水",
           "request": {
             "method": "GET",
             "header": [
@@ -263,8 +303,15 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/api/accounts/{{accountNumber}}/transactions?page=0&size=20",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "accounts", "{{accountNumber}}", "transactions"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{accountNumber}}",
+                "transactions"
+              ],
               "query": [
                 {
                   "key": "page",
@@ -281,14 +328,19 @@
       ]
     },
     {
-      "name": "Health",
+      "name": "健康检查",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/actuator/health",
-          "host": ["{{baseUrl}}"],
-          "path": ["actuator", "health"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "actuator",
+            "health"
+          ]
         }
       }
     }

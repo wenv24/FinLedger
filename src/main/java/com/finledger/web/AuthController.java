@@ -4,8 +4,6 @@ import com.finledger.dto.AuthResponse;
 import com.finledger.dto.LoginRequest;
 import com.finledger.dto.RegisterRequest;
 import com.finledger.service.AuthService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,7 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/auth")
-@Tag(name = "认证")
 public class AuthController {
 
     private final AuthService authService;
@@ -26,13 +23,11 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    @Operation(summary = "注册账号")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(request));
     }
 
     @PostMapping("/login")
-    @Operation(summary = "登录并获取 Token（演示模式支持任意账号密码）")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(authService.login(request));
     }

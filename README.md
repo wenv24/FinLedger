@@ -25,7 +25,7 @@
 - `BigDecimal` + MySQL `DECIMAL(19,4)`，避免浮点精度问题
 - 账务流水表 `ledger_entries`，记录每笔资金变动
 - 全局异常处理、参数校验、统一错误结构
-- Flyway 数据库迁移、Springdoc OpenAPI / Swagger
+- Flyway 数据库迁移
 - JUnit 5 + H2 集成测试、Testcontainers MySQL 测试
 - Docker Compose 一键启动 MySQL + 应用
 
@@ -39,7 +39,6 @@
 | 数据库 | MySQL 8.0、H2（dev/test） |
 | 数据库迁移 | Flyway |
 | 鉴权 | JWT（JJWT 0.12.6）、BCrypt |
-| 接口文档 | Springdoc OpenAPI 2.6.0、Swagger UI |
 | 测试 | JUnit 5、MockMvc、Testcontainers |
 | 构建/部署 | Maven、Docker、Docker Compose |
 
@@ -63,7 +62,6 @@ docker compose up --build
 启动后：
 
 - 中文工作台: <http://localhost:8080>
-- Swagger UI（开发接口文档）: <http://localhost:8080/swagger-ui.html>
 - 健康检查: <http://localhost:8080/actuator/health>
 
 默认使用 `mysql` profile，Flyway 会在 MySQL 中创建表结构。
@@ -270,7 +268,7 @@ erDiagram
 ```text
 FinLedger
 ├── src/main/java/com/finledger
-│   ├── config          # Security、JWT filter、OpenAPI、CORS
+│   ├── config          # Security、JWT filter、WebConfig、CORS
 │   ├── domain          # User / Account / Transaction / LedgerEntry
 │   ├── dto             # 请求与响应对象
 │   ├── exception       # 业务异常

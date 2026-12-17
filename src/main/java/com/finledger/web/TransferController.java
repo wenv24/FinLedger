@@ -5,9 +5,6 @@ import com.finledger.dto.TransferRequest;
 import com.finledger.service.BankingService;
 import com.finledger.service.CurrentUserService;
 import com.finledger.service.TransactionResult;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,8 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/transfers")
-@Tag(name = "转账")
-@SecurityRequirement(name = "bearerAuth")
 public class TransferController {
 
     private final BankingService bankingService;
@@ -32,7 +27,6 @@ public class TransferController {
     }
 
     @PostMapping
-    @Operation(summary = "账户间转账")
     public ResponseEntity<TransactionResponse> transfer(
             @Valid @RequestBody TransferRequest request,
             @RequestHeader("Idempotency-Key") String idempotencyKey
