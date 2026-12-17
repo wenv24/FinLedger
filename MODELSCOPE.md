@@ -32,8 +32,21 @@ https://www.modelscope.cn/studios/<你的用户名>/FinLedger.git
 ```powershell
 cd "D:\Desktop\豆包工作区\FinLedger"
 git remote add modelscope https://www.modelscope.cn/studios/<你的用户名>/FinLedger.git
-git push modelscope main
+git push modelscope main:master
 ```
+
+说明：
+
+- 本地分支是 `main`，魔搭创空间仓库默认分支通常是 `master`，所以要写成 `main:master`
+- 如果已经添加过 `modelscope` 远程，改用：
+
+```powershell
+git remote set-url modelscope https://www.modelscope.cn/studios/<你的用户名>/FinLedger.git
+```
+
+- 推送时会要求登录：用户名填 `oauth2`，密码填魔搭的 **Git 访问令牌**（不是账号登录密码）
+- 访问令牌在 <https://modelscope.cn/my/myaccesstoken> 创建，需要包含写权限
+- 如果创空间仓库已有初始化文件导致推送被拒绝，可以在确认新创空间没有重要文件后使用 `git push modelscope main:master --force`
 
 仓库中必须包含：
 
