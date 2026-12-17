@@ -8,6 +8,8 @@ RUN mvn -B -DskipTests package
 
 FROM eclipse-temurin:17-jre
 
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=65 -XX:+UseSerialGC"
+
 WORKDIR /app
 COPY --from=build /workspace/target/finledger-1.0.0.jar app.jar
 

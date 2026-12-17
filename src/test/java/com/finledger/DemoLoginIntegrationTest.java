@@ -35,6 +35,13 @@ class DemoLoginIntegrationTest {
     private ObjectMapper objectMapper;
 
     @Test
+    void demoLoginModeIsReported() throws Exception {
+        mockMvc.perform(get("/api/auth/mode"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.demoLoginEnabled").value(true));
+    }
+
+    @Test
     void arbitraryAccountAndPasswordCanLogin() throws Exception {
         String account = "demo-" + UUID.randomUUID();
 

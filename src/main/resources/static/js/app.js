@@ -32,12 +32,47 @@ function readStoredUser() {
 
 function init() {
   bindEvents();
+  loadLoginMode();
   if (state.token && state.user) {
     showDashboard();
     renderUser();
     loadAccounts();
   } else {
     showAuth();
+  }
+}
+
+async function loadLoginMode() {
+  try {
+    const response = await fetch("/api/auth/mode");
+    if (!response.ok) {
+      return;
+    }
+    const { demoLoginEnabled } = await response.json();
+    const account = $("#loginEmail");
+    const label = $("#loginAccountLabel");
+    const note = $("#loginModeNote");
+    const password = $("#loginPassword");
+    if (!account || !label || !note || !password) {
+      return;
+    }
+    if (demoLoginEnabled) {
+      account.type = "text";
+      account.placeholder = "任意账号都可以";
+      account.autocomplete = "username";
+      label.textContent = "账号";
+      password.placeholder = "任意密码都可以";
+      note.textContent = "演示模式：任意账号 + 任意密码可登录，首次输入自动创建账号。";
+    } else {
+      account.type = "email";
+      account.placeholder = "name@example.com";
+      account.autocomplete = "email";
+      label.textContent = "邮箱";
+      password.placeholder = "请输入密码";
+      note.textContent = "请使用注册邮箱和密码登录，没有账号请先注册。";
+    }
+  } catch (error) {
+    // 网络异常时保留默认演示登录提示。
   }
 }
 

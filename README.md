@@ -1,6 +1,6 @@
 # FinLedger
 
-**FinLedger** 是一个基于 Spring Boot 3 + MySQL 的银行核心账务与转账服务，覆盖账户、存取款、转账、交易流水、并发控制、幂等处理和接口测试，并提供一个全中文的 Web 资金工作台。
+**FinLedger** 是一个基于 Spring Boot 3 + MySQL/PostgreSQL 的银行核心账务与转账服务，覆盖账户、存取款、转账、交易流水、并发控制、幂等处理和接口测试，并提供一个全中文的 Web 资金工作台。
 
 项目定位为可运行、可测试、可部署的后端工程样板，而不是生产银行系统。
 
@@ -22,12 +22,13 @@
 - 交易流水分页查询，支持类型、时间范围筛选
 - 数据库事务 + 悲观锁，防止并发转账导致余额不一致
 - `Idempotency-Key` 幂等令牌，避免重复提交产生重复交易
-- `BigDecimal` + MySQL `DECIMAL(19,4)`，避免浮点精度问题
+- `BigDecimal` + MySQL/PostgreSQL `DECIMAL(19,4)`，避免浮点精度问题
 - 账务流水表 `ledger_entries`，记录每笔资金变动
 - 全局异常处理、参数校验、统一错误结构
-- Flyway 数据库迁移
+- Flyway 数据库迁移（MySQL / PostgreSQL 双数据库支持）
 - JUnit 5 + H2 集成测试、Testcontainers MySQL 测试
 - Docker Compose 一键启动 MySQL + 应用
+- 免费公网部署：Render + Neon PostgreSQL
 
 ## 技术栈
 
@@ -36,11 +37,11 @@
 | 语言 | Java 17 |
 | 后端 | Spring Boot 3.3.1、Spring Security、Spring Data JPA |
 | 前端 | 原生 HTML、CSS、JavaScript（无外部前端依赖） |
-| 数据库 | MySQL 8.0、H2（dev/test） |
+| 数据库 | MySQL 8.0、PostgreSQL（免费云部署）、H2（dev/test） |
 | 数据库迁移 | Flyway |
 | 鉴权 | JWT（JJWT 0.12.6）、BCrypt |
 | 测试 | JUnit 5、MockMvc、Testcontainers |
-| 构建/部署 | Maven、Docker、Docker Compose |
+| 构建/部署 | Maven、Docker、Docker Compose、Render、Neon |
 
 ## 演示登录
 
@@ -50,6 +51,16 @@
 - 如果账号不存在，系统会自动创建一个演示用户
 - 该模式会绕过密码校验，仅用于本地展示和面试演示
 - 正式环境请设置 `DEMO_LOGIN_ENABLED=false`，恢复真实的密码校验
+
+## 免费上线
+
+项目已经准备好 **Render 免费 Web Service + Neon 免费 PostgreSQL** 的部署配置：
+
+- 仓库根目录包含 `render.yaml`
+- 已提供 `postgres` profile 与 PostgreSQL 建表迁移
+- 完整步骤见 [DEPLOY.md](DEPLOY.md)
+
+部署后任何人都可以通过免费 HTTPS 地址访问中文工作台。公开站点建议设置 `DEMO_LOGIN_ENABLED=false`，让访客正常注册登录；若要保留“任意账号密码进入”的沙盒体验，请只使用虚构数据。
 
 ## 快速开始
 
@@ -279,8 +290,10 @@ FinLedger
 │   ├── application.yml
 │   ├── application-dev.yml
 │   ├── application-mysql.yml
+│   ├── application-postgres.yml
 │   ├── application-test.yml
 │   ├── db/migration/V1__init.sql
+│   ├── db/migration/postgres/V1__init.sql
 │   └── static
 │       ├── index.html
 │       ├── favicon.svg
@@ -291,6 +304,8 @@ FinLedger
 ├── src/test/java/com/finledger
 ├── Dockerfile
 ├── docker-compose.yml
+├── render.yaml
+├── DEPLOY.md
 └── pom.xml
 ```
 

@@ -1,0 +1,26 @@
+# Render Blueprint：免费 Docker Web Service + Neon 免费 PostgreSQL
+# 使用方式：Render Dashboard -> New -> Blueprint -> 选择本仓库
+services:
+  - type: web
+    name: finledger
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: postgres
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_POOL_SIZE
+        value: "3"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_LOGIN_ENABLED
+        value: "false"

@@ -33,6 +33,13 @@ class AuthAndBankingIntegrationTest {
     private ObjectMapper objectMapper;
 
     @Test
+    void loginModeIsDisabledWhenDemoLoginIsOff() throws Exception {
+        mockMvc.perform(get("/api/auth/mode"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.demoLoginEnabled").value(false));
+    }
+
+    @Test
     void depositTransferIdempotencyAndHistoryWork() throws Exception {
         String aliceToken = register("alice");
         String bobToken = register("bob");
